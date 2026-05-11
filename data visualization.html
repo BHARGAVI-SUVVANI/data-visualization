@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{
+  background:#0b0f19;
+  color:#fff;
+  padding:20px;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+h1{
+  margin-bottom:20px;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:20px;
+}
+.card,.chart{
+  background:#111827;
+  padding:20px;
+  border-radius:12px;
+}
+.card h3,.chart h3{
+  font-size:14px;
+  color:#aaa;
+  margin-bottom:10px;
+}
+.card h2{
+  font-size:28px;
+}
+.charts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.full{
+  grid-column:1 / -1;
+}
+canvas{
+  margin-top:10px;
+}
+@media(max-width:900px){
+  .cards,.charts{
+    grid-template-columns:1fr;
+  }
+  .full{
+    grid-column:auto;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Sales Dashboard</h1>
+  <div class="cards">
+    <div class="card">
+      <h3>Total Revenue</h3>
+      <h2>$4.82M</h2>
+    </div>
+    <div class="card">
+      <h3>Total Orders</h3>
+      <h2>18,340</h2>
+    </div>
+    <div class="card">
+      <h3>Avg Order Value</h3>
+      <h2>$263</h2>
+    </div>
+    <div class="card">
+      <h3>Conversion Rate</h3>
+      <h2>3.7%</h2>
+    </div>
+  </div>
+  <div class="charts">
+    <div class="chart full">
+      <h3>Monthly Revenue</h3>
+      <canvas id="lineChart"></canvas>
+    </div>
+    <div class="chart">
+      <h3>Revenue by Category</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+    <div class="chart">
+      <h3>Regional Performance</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="chart">
+      <h3>Sales Funnel</h3>
+      <canvas id="funnelChart"></canvas>
+    </div
+    <div class="chart full">
+      <h3>Daily Orders</h3>
+      <canvas id="areaChart"></canvas>
+    </div>
+  </div>
+</div>
+<script>
+const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+new Chart(lineChart,{
+  type:"line",
+  data:{
+    labels:months,
+    datasets:[{
+      label:"Revenue",
+      data:[310,295,340,380,420,395,440,460,415,490,520,480],
+      borderColor:"#3b82f6",
+      backgroundColor:"rgba(59,130,246,0.2)",
+      fill:true,
+      tension:.4
+    }]
+  }
+});
+new Chart(pieChart,{
+  type:"doughnut",
+  data:{
+    labels:["Electronics","Apparel","Home","Beauty","Other"],
+    datasets:[{
+      data:[38,24,18,12,8]
+    }]
+  }
+});
+new Chart(barChart,{
+  type:"bar",
+  data:{
+    labels:["America","Europe","Asia","LATAM","MEA"],
+    datasets:[{
+      label:"Revenue",
+      data:[980,710,630,360,250],
+      backgroundColor:"#10b981"
+    }]
+  }
+});
+new Chart(funnelChart,{
+  type:"bar",
+  data:{
+    labels:["Visitors","Leads","Prospects","Qualified","Closed"],
+    datasets:[{
+      label:"Users",
+      data:[50000,18400,7200,2600,680],
+      backgroundColor:[
+        "rgba(59,130,246,0.3)",
+        "rgba(59,130,246,0.45)",
+        "rgba(59,130,246,0.6)",
+        "rgba(59,130,246,0.75)",
+        "#3b82f6"
+      ]
+    }]
+  },
+  options:{
+    indexAxis:"y"
+  }
+});
+new Chart(areaChart,{
+  type:"line",
+  data:{
+    labels:[1,2,3,4,5,6,7,8,9,10],
+    datasets:[{
+      label:"Orders",
+      data:[420,450,510,490,530,560,590,610,650,700],
+      borderColor:"#8b5cf6",
+      backgroundColor:"rgba(139,92,246,0.2)",
+      fill:true,
+      tension:.4
+    }]
+  }
+});
+</script>
+</body>
+</html>
